@@ -38,4 +38,34 @@ public function getBeneficeParTracteur()
         return $this->db->query($sql)->fetchAll(PDO::FETCH_ASSOC);
 }
 
+public function findBeneficeParJour(): array
+{
+    return $this->db->query('
+        SELECT i.date_jour,
+               SUM(tr.recette)                 AS recette,
+               SUM(tr.carburant)               AS gasoil,
+               SUM(tr.recette - tr.carburant)  AS benefice
+        FROM intervention i
+        JOIN tournee tr ON tr.id_intervention = i.id
+        GROUP BY i.date_jour
+        ORDER BY i.date_jour
+    ')->fetchAll();
+}
+
+public function findDisponibles(string $date): array
+{
+    $st = $this->db->prepare('
+        SELECT t.id, t.immatriculation, t.versement_minimum
+        FROM tracteur t
+        WHERE NOT EXISTS (
+            SELECT 1 FROM panne pa
+            WHERE pa.id_tracteur = t.id
+              AND :d BETWEEN pa.date_debut AND pa.date_fin
+        )
+        ORDER BY t.immatriculation
+    ');
+    $st->execute([':d' => $date]);
+    return $st->fetchAll();
+}
+
 }
