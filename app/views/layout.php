@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Étudiants - mvc</title>
+<title>Tracteur - mvc</title>
 <style>
  body{font-family:system-ui,sans-serif;margin:0;background:#f5f6f8;color:#222}
  nav{background:#1f3a5f;padding:10px 20px}
