@@ -23,8 +23,11 @@
 <nav>
  <a href="/">Liste journalière</a>
  <a href="/benefice">benefice</a>
- <a href="/benefice-jour">Bénéfice par jour</a>
  <a href="/disponibles">Disponibilité</a>
+  <a href="/intervention/nouveau">demande d'intervention</a>
+  <a href="/salaires">Salaires</a>
+  <a href="/benefice-jour">Bénéfice par jour</a>
+
 </nav>
 <?= $body ?></body>
 </html>

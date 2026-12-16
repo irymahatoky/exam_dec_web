@@ -8,27 +8,22 @@ $totHa = $totRecette = $totGasoil = 0;
 <div class="card">
   <h2>Interventions par jour</h2>
 
-  <?php if (empty($lignes)): ?>
-    <p>Aucune intervention enregistrée.</p>
-  <?php else: ?>
-    <style>
-      table.data { width:100%; border-collapse:collapse; }
-      table.data th, table.data td { padding:.55rem .75rem; border-bottom:1px solid var(--border); text-align:left; }
-      table.data thead th { background:var(--head); }
-      table.data .r { text-align:right; font-variant-numeric:tabular-nums; }
-      table.data tfoot td { font-weight:700; border-top:2px solid var(--border); }
-      table.data tbody tr:hover { background:var(--head); }
-    </style>
+  <form method="get" action="/" class="inline">
+    <label>Date
+      <input type="date" name="date" value="<?= $e($date ?? '') ?>">
+    </label>
+    <button type="submit">Filtrer</button>
+    <?php if ($date): ?><a href="/">Tout afficher</a><?php endif; ?>
+  </form>
 
+  <?php if (empty($lignes)): ?>
+    <p>Aucune intervention<?= $date ? ' le ' . $e(date('d/m/Y', strtotime($date))) : '' ?>.</p>
+  <?php else: ?>
     <table class="data">
       <thead>
         <tr>
-          <th>Date</th>
-          <th>Tracteur</th>
-          <th>Chauffeur</th>
-          <th class="r">Hectares</th>
-          <th class="r">Recette</th>
-          <th class="r">Gasoil</th>
+          <th>Date</th><th>Tracteur</th><th>Chauffeur</th>
+          <th class="r">Hectares</th><th class="r">Recette</th><th class="r">Gasoil</th>
         </tr>
       </thead>
       <tbody>
