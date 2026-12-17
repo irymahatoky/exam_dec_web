@@ -1,5 +1,5 @@
 <?php
-// Usage : php database/init.php   (recrée la base avec le schéma + les données de test)
+
 $file = __DIR__ . '/database.sqlite';
 if (file_exists($file)) unlink($file);
 $pdo = new PDO('sqlite:' . $file);
